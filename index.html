@@ -175,7 +175,7 @@ section h2 {
       <div class="kpi-tile"><div class="label">2026 Total Ridership</div><div class="value num" id="kpiTotal2026_25">&ndash;</div></div>
       <div class="kpi-tile"><div class="label" id="kpiCompareLabel_25">Compare Total Ridership</div><div class="value num" id="kpiTotalCompare_25">&ndash;</div></div>
       <div class="kpi-tile"><div class="label">% Change (2026 vs 2025)</div><div class="value num" id="kpiPctChange_25">&ndash;</div></div>
-      <div class="kpi-tile"><div class="label">Avg Weekday / Weekend (2026)</div><div class="value num" id="kpiWeekdayWeekend_25" style="font-size:18px;">&ndash;</div></div>
+      <div class="kpi-tile"><div class="label">Avg Weekday (2026 vs 2025)</div><div class="value num" id="kpiWeekdayWeekend_25" style="font-size:18px;">&ndash;</div></div>
     </div>
     </section>
     <section>
@@ -185,7 +185,7 @@ section h2 {
       <div class="kpi-tile"><div class="label">2026 Total Ridership</div><div class="value num" id="kpiTotal2026_19">&ndash;</div></div>
       <div class="kpi-tile"><div class="label" id="kpiCompareLabel_19">Compare Total Ridership</div><div class="value num" id="kpiTotalCompare_19">&ndash;</div></div>
       <div class="kpi-tile"><div class="label">% Change (2026 vs 2019)</div><div class="value num" id="kpiPctChange_19">&ndash;</div></div>
-      <div class="kpi-tile"><div class="label">Avg Weekday / Weekend (2026)</div><div class="value num" id="kpiWeekdayWeekend_19" style="font-size:18px;">&ndash;</div></div>
+      <div class="kpi-tile"><div class="label">Avg Weekday (2026 vs 2019)</div><div class="value num" id="kpiWeekdayWeekend_19" style="font-size:18px;">&ndash;</div></div>
     </div>
     </section>
     <section>
@@ -207,7 +207,7 @@ section h2 {
       <div class="kpi-tile"><div class="label">2026 Total Ridership</div><div class="value num" id="kpiTotal2026_25b">&ndash;</div></div>
       <div class="kpi-tile"><div class="label" id="kpiCompareLabel_25b">Compare Total Ridership</div><div class="value num" id="kpiTotalCompare_25b">&ndash;</div></div>
       <div class="kpi-tile"><div class="label">% Change (2026 vs 2025)</div><div class="value num" id="kpiPctChange_25b">&ndash;</div></div>
-      <div class="kpi-tile"><div class="label">Avg Weekday / Weekend (2026)</div><div class="value num" id="kpiWeekdayWeekend_25b" style="font-size:18px;">&ndash;</div></div>
+      <div class="kpi-tile"><div class="label">Avg Weekday (2026 vs 2025)</div><div class="value num" id="kpiWeekdayWeekend_25b" style="font-size:18px;">&ndash;</div></div>
     </div>
         <div class="chart-row">
           <div class="card"><div id="chartWeekdayWeekend_25"></div></div>
@@ -221,7 +221,7 @@ section h2 {
       <div class="kpi-tile"><div class="label">2026 Total Ridership</div><div class="value num" id="kpiTotal2026_19b">&ndash;</div></div>
       <div class="kpi-tile"><div class="label" id="kpiCompareLabel_19b">Compare Total Ridership</div><div class="value num" id="kpiTotalCompare_19b">&ndash;</div></div>
       <div class="kpi-tile"><div class="label">% Change (2026 vs 2019)</div><div class="value num" id="kpiPctChange_19b">&ndash;</div></div>
-      <div class="kpi-tile"><div class="label">Avg Weekday / Weekend (2026)</div><div class="value num" id="kpiWeekdayWeekend_19b" style="font-size:18px;">&ndash;</div></div>
+      <div class="kpi-tile"><div class="label">Avg Weekday (2026 vs 2019)</div><div class="value num" id="kpiWeekdayWeekend_19b" style="font-size:18px;">&ndash;</div></div>
     </div>
         <div class="chart-row">
           <div class="card"><div id="chartWeekdayWeekend_19"></div></div>
@@ -4222,7 +4222,7 @@ function fillKpiRow(suffix, year) {
   pctEl.textContent = fmtPct(kpi.pct_change);
   pctEl.className = "value num " + (kpi.pct_change >= 0 ? "pos" : "neg");
   document.getElementById("kpiWeekdayWeekend_" + suffix).textContent =
-    fmt(kpi.weekday_2026) + " / " + fmt(kpi.weekend_2026);
+    fmt(kpi.weekday_2026) + " vs " + fmt(kpi.weekday_compare);
 }
 
 function plot(divId, key) {
